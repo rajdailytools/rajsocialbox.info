@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajSocialBox.info – Learn Social Media Tools Step by Step</title>
+    <meta
+      name="description"
+      content="Learn how to use social media tools with practical tutorials, easy step-by-step instructions, and helpful content creation guides on RajSocialBox.info."
+    />
+    <meta name="author" content="Raj Singh Sengar" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rajsocialbox.info/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajSocialBox.info" />
+    <meta property="og:url" content="https://rajsocialbox.info/" />
+    <meta property="og:title" content="RajSocialBox.info – Learn Social Media Tools Step by Step" />
+    <meta
+      property="og:description"
+      content="Learn how to use social media tools with practical tutorials, easy step-by-step instructions, and helpful content creation guides on RajSocialBox.info."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajSocialBox.info – Learn Social Media Tools Step by Step" />
+    <meta
+      name="twitter:description"
+      content="Learn how to use social media tools with practical tutorials, easy step-by-step instructions, and helpful content creation guides on RajSocialBox.info."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rajsocialbox_info_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF5FF] text-[#1E1038] dark:bg-[#160D2B] dark:text-[#F5F3FF] antialiased selection:bg-[#6D28D9]/20 selection:text-[#6D28D9] dark:selection:bg-[#EC4899]/30 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
