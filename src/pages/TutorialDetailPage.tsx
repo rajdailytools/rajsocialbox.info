@@ -10,6 +10,12 @@ import {
 } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+  AdsterraSidebarBanner160x300,
+} from '../components/ads/AdsterraUnits';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SafeImage } from '../components/SafeImage';
@@ -233,9 +239,14 @@ export function TutorialDetailPage({
           </div>
         </header>
 
+        {/* Mobile 320x50 Banner below article header (renders only on < 768px) */}
+        <AdsterraMobileBanner320x50 />
+
         {/* DRAFT STATE — Honest Preparation Notice with Zero Fabricated Steps */}
         {!published ? (
-          <section className="mt-8 rounded-3xl bg-white dark:bg-[#1F143A] border border-purple-100/90 dark:border-purple-800/50 p-6 sm:p-10 rsb-card-shadow">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8">
+              <section className="rounded-3xl bg-white dark:bg-[#1F143A] border border-purple-100/90 dark:border-purple-800/50 p-6 sm:p-10 rsb-card-shadow">
             <div className="flex items-start gap-4 max-w-3xl">
               <div className="w-12 h-12 rounded-2xl bg-[#FAF5FF] dark:bg-purple-950/80 text-[#6D28D9] dark:text-[#EC4899] inline-flex items-center justify-center shrink-0">
                 <FileEdit size={22} />
@@ -285,7 +296,17 @@ export function TutorialDetailPage({
                 </div>
               </div>
             </div>
-          </section>
+              </section>
+
+              {/* 300x250 Banner below primary content section */}
+              <AdsterraBanner300x250 />
+            </div>
+
+            {/* Desktop 160x300 Sidebar Advertising Area (>= 1024px) */}
+            <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24">
+              <AdsterraSidebarBanner160x300 />
+            </div>
+          </div>
         ) : (
           /* PUBLISHED TUTORIAL TEMPLATE — Renders ONLY populated sections out of all 15 supported sections */
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -312,6 +333,9 @@ export function TutorialDetailPage({
                   )}
                 </section>
               )}
+
+              {/* 300x250 Banner below Introduction */}
+              <AdsterraBanner300x250 />
 
               {/* Section 3: What Is This Tool? */}
               {tutorial.whatIsThisTool && (
@@ -714,9 +738,15 @@ export function TutorialDetailPage({
                   .
                 </p>
               </div>
+
+              {/* Desktop 160x300 Sidebar Advertising Area (>= 1024px) */}
+              <AdsterraSidebarBanner160x300 />
             </aside>
           </div>
         )}
+
+        {/* Native Banner between main article content and Related Tutorials */}
+        <AdsterraNativeBanner />
 
         {/* Section 14: Related Tutorials */}
         {relatedTutorials.length > 0 && (

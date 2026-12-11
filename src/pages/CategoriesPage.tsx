@@ -1,5 +1,9 @@
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import {
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+} from '../components/ads/AdsterraUnits';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CategoryCard } from '../components/CategoryCard';
 import { SeoHead } from '../components/SeoHead';
@@ -95,6 +99,9 @@ export function CategoriesPage() {
           </div>
         </div>
 
+        {/* Mobile 320x50 Banner (renders only on < 768px) */}
+        <AdsterraMobileBanner320x50 />
+
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredCategories.map((category) => (
             <CategoryCard key={category.id} category={category} />
@@ -118,6 +125,9 @@ export function CategoriesPage() {
             </button>
           </div>
         )}
+
+        {/* Native Banner below category directory */}
+        <AdsterraNativeBanner />
       </div>
     </>
   );

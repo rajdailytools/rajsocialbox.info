@@ -10,6 +10,11 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+} from '../components/ads/AdsterraUnits';
 import { CategoryCard } from '../components/CategoryCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SafeImage } from '../components/SafeImage';
@@ -229,6 +234,11 @@ export function HomePage({ isBookmarked, onToggleBookmark }: HomePageProps) {
         </div>
       </section>
 
+      {/* Mobile 320x50 Banner below Hero (renders only on < 768px) */}
+      <div className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
+        <AdsterraMobileBanner320x50 />
+      </div>
+
       {/* 2. FEATURED TUTORIALS */}
       <section className="py-12 sm:py-16 border-t border-purple-100/80 dark:border-purple-900/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -265,6 +275,11 @@ export function HomePage({ isBookmarked, onToggleBookmark }: HomePageProps) {
                 onToggleBookmark={onToggleBookmark}
               />
             ))}
+          </div>
+
+          {/* 300x250 Banner below first major content section */}
+          <div className="mt-10">
+            <AdsterraBanner300x250 />
           </div>
         </div>
       </section>
@@ -397,6 +412,11 @@ export function HomePage({ isBookmarked, onToggleBookmark }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Native Banner naturally between content sections */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* 5. LATEST TUTORIALS */}
       <section className="py-12 sm:py-16">

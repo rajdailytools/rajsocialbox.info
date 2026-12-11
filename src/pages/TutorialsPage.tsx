@@ -1,6 +1,12 @@
 import { Bookmark, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+  AdsterraSidebarBanner160x300,
+} from '../components/ads/AdsterraUnits';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SeoHead } from '../components/SeoHead';
 import { TutorialCard } from '../components/TutorialCard';
@@ -257,6 +263,9 @@ export function TutorialsPage({
           </div>
         </div>
 
+        {/* Mobile 320x50 Banner below search/filter bar (renders only on < 768px) */}
+        <AdsterraMobileBanner320x50 />
+
         {/* Results Meta */}
         <div className="mt-8 mb-5 flex items-center justify-between text-sm text-slate-500 dark:text-purple-200/70">
           <p className="tabular-nums">
@@ -269,53 +278,68 @@ export function TutorialsPage({
           </Link>
         </div>
 
-        {/* Results Grid */}
-        {displayed.length > 0 ? (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {displayed.map((tutorial) => (
-                <TutorialCard
-                  key={tutorial.id}
-                  tutorial={tutorial}
-                  bookmarked={isBookmarked(tutorial.slug)}
-                  onToggleBookmark={onToggleBookmark}
-                />
-              ))}
-            </div>
+        {/* Results Grid + Desktop Sidebar Advertising Area */}
+        <div className="flex flex-col lg:flex-row lg:items-start gap-8">
+          <div className="flex-1 min-w-0">
+            {displayed.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {displayed.map((tutorial) => (
+                    <TutorialCard
+                      key={tutorial.id}
+                      tutorial={tutorial}
+                      bookmarked={isBookmarked(tutorial.slug)}
+                      onToggleBookmark={onToggleBookmark}
+                    />
+                  ))}
+                </div>
 
-            {visibleCount < filtered.length && (
-              <div className="mt-10 text-center">
+                {visibleCount < filtered.length && (
+                  <div className="mt-10 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                      className="rsb-gradient-btn text-white font-semibold px-7 py-3 rounded-2xl shadow-sm cursor-pointer"
+                    >
+                      Load More Tutorials
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="rounded-3xl bg-white dark:bg-[#1F143A] border border-purple-100 dark:border-purple-800/50 p-10 text-center">
+                <h2 className="text-xl font-bold text-[#1E1038] dark:text-white">
+                  No matching tutorial entries found
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-purple-100/75 max-w-lg mx-auto">
+                  {statusView === 'published'
+                    ? 'Published tutorials will appear here as soon as Raj Singh Sengar finalizes and publishes each walkthrough. Switch to All Entries to view the 4 scheduled draft guides.'
+                    : statusView === 'saved'
+                    ? 'You have not bookmarked any tutorials yet. Click the bookmark icon on any tutorial card to save it locally.'
+                    : 'Try adjusting your search keywords, platform filter, or category selection.'}
+                </p>
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="rsb-gradient-btn text-white font-semibold px-7 py-3 rounded-2xl shadow-sm cursor-pointer"
+                  onClick={resetFilters}
+                  className="mt-6 px-6 py-2.5 rounded-xl bg-[#6D28D9] text-white text-sm font-semibold hover:bg-[#5B21B6] transition-colors cursor-pointer"
                 >
-                  Load More Tutorials
+                  Reset All Filters
                 </button>
               </div>
             )}
-          </>
-        ) : (
-          <div className="rounded-3xl bg-white dark:bg-[#1F143A] border border-purple-100 dark:border-purple-800/50 p-10 text-center">
-            <h2 className="text-xl font-bold text-[#1E1038] dark:text-white">
-              No matching tutorial entries found
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-purple-100/75 max-w-lg mx-auto">
-              {statusView === 'published'
-                ? 'Published tutorials will appear here as soon as Raj Singh Sengar finalizes and publishes each walkthrough. Switch to All Entries to view the 4 scheduled draft guides.'
-                : statusView === 'saved'
-                ? 'You have not bookmarked any tutorials yet. Click the bookmark icon on any tutorial card to save it locally.'
-                : 'Try adjusting your search keywords, platform filter, or category selection.'}
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="mt-6 px-6 py-2.5 rounded-xl bg-[#6D28D9] text-white text-sm font-semibold hover:bg-[#5B21B6] transition-colors cursor-pointer"
-            >
-              Reset All Filters
-            </button>
+
+            {/* 300x250 Banner below tutorial listing */}
+            <AdsterraBanner300x250 />
           </div>
-        )}
+
+          {/* Desktop-only 160x300 Sidebar (>= 1024px) */}
+          <div className="hidden lg:block lg:w-[200px] shrink-0 lg:sticky lg:top-24">
+            <AdsterraSidebarBanner160x300 />
+          </div>
+        </div>
+
+        {/* Native Banner below directory listing */}
+        <AdsterraNativeBanner />
       </div>
     </>
   );

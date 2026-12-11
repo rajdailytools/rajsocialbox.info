@@ -1,6 +1,11 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import {
+  AdsterraBanner300x250,
+  AdsterraMobileBanner320x50,
+  AdsterraNativeBanner,
+} from '../components/ads/AdsterraUnits';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CategoryCard } from '../components/CategoryCard';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -135,6 +140,9 @@ export function CategoryDetailPage({
           </div>
         </section>
 
+        {/* Mobile 320x50 Banner below category header (renders only on < 768px) */}
+        <AdsterraMobileBanner320x50 />
+
         {/* Published Tutorials in Category */}
         {publishedTutorials.length > 0 && (
           <section className="mt-12">
@@ -210,6 +218,12 @@ export function CategoryDetailPage({
             </div>
           </section>
         )}
+
+        {/* 300x250 Banner below category content */}
+        <AdsterraBanner300x250 />
+
+        {/* Native Banner between category listings and Explore More Categories */}
+        <AdsterraNativeBanner />
 
         {/* Related Categories */}
         <section className="mt-14 pt-10 border-t border-purple-100 dark:border-purple-900/50">
